@@ -36,7 +36,9 @@ resource "aws_s3_object" "index_html" {
 }
 
 #CF OAC
- resource "aws_cloudfront_origin_access_control" "oac" {
+#OAC allows CloudFront to securely access a private S3 bucket without making the bucket public. 
+#It ensures that users can only access your content through CloudFront, not by directly hitting the S3 bucket URL
+resource "aws_cloudfront_origin_access_control" "oac" {
   name                              = "cloudfront-oac"
   description                       = "OAC for CloudFront to access S3"
   origin_access_control_origin_type = "s3"
@@ -87,7 +89,7 @@ resource "aws_cloudfront_distribution" "cdn" {
 #Secure Bucket policy
 data "aws_iam_policy_document" "cloudfront_s3_policy" {
   statement {
-    sid = "AllowCloudFrontServicePrincipalRead"
+    sid    = "AllowCloudFrontServicePrincipalRead"
     effect = "Allow"
 
     principals {
